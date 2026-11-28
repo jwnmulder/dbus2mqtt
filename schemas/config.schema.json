@@ -29,10 +29,7 @@
           "type": "string"
         },
         "filter": {
-          "type": [
-            "string",
-            "null"
-          ]
+          "type": "string"
         }
       },
       "additionalProperties": false,
@@ -72,17 +69,11 @@
           "description": "The D-Bus interface that defines the set of methods, signals, and properties available."
         },
         "mqtt_command_topic": {
-          "type": [
-            "string",
-            "null"
-          ],
+          "type": "string",
           "description": "MQTT topic where dbus2mqtt listens for JSON commands. For example 'dbus2mqtt/mpris/command'. Value can be a string or templated string."
         },
         "mqtt_response_topic": {
-          "type": [
-            "string",
-            "null"
-          ],
+          "type": "string",
           "description": "MQTT topic where dbus2mqtt published responses on. For example 'dbus2mqtt/mpris/response'. Value can be a string or templated string."
         },
         "signals": {
@@ -190,24 +181,15 @@
           "default": "dbus_signal"
         },
         "interface": {
-          "type": [
-            "string",
-            "null"
-          ],
+          "type": "string",
           "description": "Interface to filter on, e.g. 'org.freedesktop.DBus.Properties'."
         },
         "bus_name": {
-          "type": [
-            "string",
-            "null"
-          ],
+          "type": "string",
           "description": "undocumented, not used."
         },
         "path": {
-          "type": [
-            "string",
-            "null"
-          ],
+          "type": "string",
           "description": "undocumented, not used."
         }
       },
@@ -237,10 +219,7 @@
           "default": "json"
         },
         "filter": {
-          "type": [
-            "string",
-            "null"
-          ],
+          "type": "string",
           "description": "Optional template expression, trigger only when it evaluates truthy."
         }
       },
@@ -261,16 +240,10 @@
           "type": "string"
         },
         "cron": {
-          "type": [
-            "object",
-            "null"
-          ]
+          "type": "object"
         },
         "interval": {
-          "type": [
-            "object",
-            "null"
-          ]
+          "type": "object"
         }
       },
       "additionalProperties": false
@@ -323,17 +296,11 @@
           "default": "context_set"
         },
         "context": {
-          "type": [
-            "object",
-            "null"
-          ],
+          "type": "object",
           "description": "Per flow execution context."
         },
         "global_context": {
-          "type": [
-            "object",
-            "null"
-          ],
+          "type": "object",
           "description": "Global context, shared between multiple flow executions, over all subscriptions."
         }
       },
@@ -436,10 +403,7 @@
           "description": "Optional condition or list of conditions that must be met before a flow is executed."
         },
         "name": {
-          "type": [
-            "string",
-            "null"
-          ],
+          "type": "string",
           "description": "Optional human-readable name for the flow."
         },
         "id": {
@@ -548,24 +512,15 @@
           "description": "Enable TLS/SSL for the MQTT connection (MQTTS). Defaults to False."
         },
         "tls_ca_certs": {
-          "type": [
-            "string",
-            "null"
-          ],
+          "type": "string",
           "description": "Path to CA certificate file for server verification. Uses system CAs if not set."
         },
         "tls_certfile": {
-          "type": [
-            "string",
-            "null"
-          ],
+          "type": "string",
           "description": "Path to client certificate file for mutual TLS authentication."
         },
         "tls_keyfile": {
-          "type": [
-            "string",
-            "null"
-          ],
+          "type": "string",
           "description": "Path to client private key file for mutual TLS authentication."
         },
         "tls_insecure": {
