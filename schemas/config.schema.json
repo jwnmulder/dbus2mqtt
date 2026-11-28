@@ -26,13 +26,16 @@
       "type": "object",
       "properties": {
         "signal": {
-          "type": "string"
+          "type": "string",
+          "description": "D-Bus signal name"
         },
         "filter": {
-          "type": "string"
+          "type": "string",
+          "description": "Deprecated, please use dbus_signal.filter on flow triggers"
         }
       },
       "additionalProperties": false,
+      "description": "Interface subscription signal config.",
       "required": [
         "signal"
       ]
@@ -107,6 +110,9 @@
     "FlowTriggerContextChangedConfig": {
       "type": "object",
       "properties": {
+        "filter": {
+          "type": "string"
+        },
         "type": {
           "const": "context_changed",
           "default": "context_changed"
@@ -122,6 +128,9 @@
     "FlowTriggerBusNameAddedConfig": {
       "type": "object",
       "properties": {
+        "filter": {
+          "type": "string"
+        },
         "type": {
           "const": "bus_name_added",
           "default": "bus_name_added"
@@ -133,6 +142,9 @@
     "FlowTriggerBusNameRemovedConfig": {
       "type": "object",
       "properties": {
+        "filter": {
+          "type": "string"
+        },
         "type": {
           "const": "bus_name_removed",
           "default": "bus_name_removed"
@@ -144,6 +156,9 @@
     "FlowTriggerDbusObjectAddedConfig": {
       "type": "object",
       "properties": {
+        "filter": {
+          "type": "string"
+        },
         "type": {
           "enum": [
             "dbus_object_added",
@@ -158,6 +173,9 @@
     "FlowTriggerDbusObjectRemovedConfig": {
       "type": "object",
       "properties": {
+        "filter": {
+          "type": "string"
+        },
         "type": {
           "enum": [
             "dbus_object_removed",
@@ -172,9 +190,12 @@
     "FlowTriggerDbusSignalConfig": {
       "type": "object",
       "properties": {
+        "filter": {
+          "type": "string"
+        },
         "signal": {
           "type": "string",
-          "description": "Signal name to filter on, e.g. PropertiesChanged."
+          "description": "Signal name to filter on, e.g. PropertiesChanged"
         },
         "type": {
           "const": "dbus_signal",
@@ -182,15 +203,15 @@
         },
         "interface": {
           "type": "string",
-          "description": "Interface to filter on, e.g. 'org.freedesktop.DBus.Properties'."
+          "description": "Interface to filter on, e.g. 'org.freedesktop.DBus.Properties'"
         },
         "bus_name": {
           "type": "string",
-          "description": "undocumented, not used."
+          "description": "Not implemented, deprecated, do not use"
         },
         "path": {
           "type": "string",
-          "description": "undocumented, not used."
+          "description": "Not implemented, deprecated, do not use"
         }
       },
       "additionalProperties": false,
@@ -202,6 +223,10 @@
     "FlowTriggerMqttMessageConfig": {
       "type": "object",
       "properties": {
+        "filter": {
+          "type": "string",
+          "description": "Optional template expression, trigger only when it evaluates truthy."
+        },
         "topic": {
           "type": "string",
           "description": "MQTT topic for the trigger."
@@ -217,10 +242,6 @@
           ],
           "description": "Expected payload format, 'json' or 'text'.",
           "default": "json"
-        },
-        "filter": {
-          "type": "string",
-          "description": "Optional template expression, trigger only when it evaluates truthy."
         }
       },
       "additionalProperties": false,
@@ -232,18 +253,21 @@
     "FlowTriggerScheduleConfig": {
       "type": "object",
       "properties": {
+        "filter": {
+          "type": "string"
+        },
         "type": {
           "const": "schedule",
           "default": "schedule"
-        },
-        "id": {
-          "type": "string"
         },
         "cron": {
           "type": "object"
         },
         "interval": {
           "type": "object"
+        },
+        "id": {
+          "type": "string"
         }
       },
       "additionalProperties": false
