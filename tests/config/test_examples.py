@@ -22,13 +22,10 @@ def setup_module(module):
 
 
 def _replace_secretstr(obj):
-    """Unwrap SecretStr values and drop None values.
-
-    jsonargparse fills unset optional fields with None, while the schema expresses
-    optionality through omission, so None values are removed before validation.
-    """
     if isinstance(obj, dict):
-        return {k: _replace_secretstr(v) for k, v in obj.items() if v is not None}
+        for k, v in obj.items():
+            obj[k] = _replace_secretstr(v)
+        return obj
     if isinstance(obj, list):
         return [_replace_secretstr(v) for v in obj]
     if isinstance(obj, tuple):
