@@ -70,7 +70,7 @@ exclude-contributors:
 
 group-changes:
   - pattern: '/^chore\(deps\): update (?<group>.+?) to (?<to>\S+)$/'
-    title-template: 'Update $GROUP from $FIRST_FROM to $LAST_TO'
+    title-template: 'Update $GROUP to $LAST_TO'
   - pattern: '/^(?<group>chore\(deps\): lock file maintenance)$/'
     title-template: 'Lock file maintenance'
 
