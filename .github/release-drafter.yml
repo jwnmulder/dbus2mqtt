@@ -73,6 +73,12 @@ categories:
 exclude-contributors:
   - jwnmulder
 
+group-changes:
+  - pattern: '/^chore\(deps\): update (?<group>.+?) to (?<to>\S+)$/'
+    title-template: 'Update $GROUP from $FIRST_TO to $LAST_TO'
+  - pattern: '/^(?<group>chore\(deps\): lock file maintenance)$/'
+    title-template: 'Lock file maintenance'
+
 autolabeler:
   - label: enhancement
     branch:
