@@ -27,7 +27,7 @@ categories:
 
   - title: ⬆️ Dependency updates
     exclusive: true
-    collapse-after: 0
+    # collapse-after: 0
     when:
       label: dependencies
 
@@ -38,12 +38,6 @@ categories:
           - skip-changelog
           - automerge
           # - dependencies
-          # waiting for https://github.com/release-drafter/release-drafter/pull/1725
-          # - labels:
-          #     - dependencies
-          #   paths:
-          #     - .github/**
-          #     - uv.lock
 
   # Version resolution
   - type: version-resolver
@@ -72,6 +66,7 @@ categories:
 
 exclude-contributors:
   - jwnmulder
+  - claude
 
 group-changes:
   - pattern: '/^chore\(deps\): update (?<group>.+?) to (?<to>\S+)$/'
@@ -89,6 +84,6 @@ autolabeler:
     title:
       - '/fix/i'
 
-change-template: '* $TITLE (#$NUMBER) by $AUTHORS'
+change-template: '* $TITLE (#$NUMBERS) by $AUTHORS'
 template: |
   $CHANGES
