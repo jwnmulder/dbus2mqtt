@@ -84,6 +84,6 @@ autolabeler:
     title:
       - '/fix/i'
 
-change-template: '* $TITLE (#$NUMBERS) by $AUTHORS'
+change-template: '* $TITLE ($NUMBERS) by $AUTHORS'
 template: |
   $CHANGES
