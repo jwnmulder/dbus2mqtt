@@ -85,5 +85,6 @@ autolabeler:
       - '/fix/i'
 
 change-template: '* $TITLE ($NUMBERS) by $AUTHORS'
+change-authors-exclude-bots: true
 template: |
   $CHANGES
