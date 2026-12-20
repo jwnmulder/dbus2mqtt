@@ -521,7 +521,7 @@
         },
         "port": {
           "type": "integer",
-          "description": "MQTT broker TCP port.",
+          "description": "MQTT broker TCP port. Defaults to 1883",
           "default": 1883
         },
         "subscription_topics": {
@@ -533,7 +533,7 @@
         },
         "tls_enabled": {
           "type": "boolean",
-          "description": "Enable TLS/SSL for the MQTT connection (MQTTS). Defaults to False."
+          "description": "Enable TLS/SSL for the MQTT connection (MQTTS). Defaults to True when port is set to 8883."
         },
         "tls_ca_certs": {
           "type": "string",

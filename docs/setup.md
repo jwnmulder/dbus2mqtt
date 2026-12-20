@@ -72,31 +72,31 @@ dbus2mqtt leverages [jsonargparse](https://jsonargparse.readthedocs.io/en/stable
 
 MQTT connection details can be configured via a mix of environment variables and yaml configuration.
 
-| YAML config key            | Env vars         | Description              |
-| -------------------------- | ---------------- | ------------------------ |
-| `mqtt.host`                | `MQTT__HOST`     | Hostname or IP           |
-| `mqtt.port`                | `MQTT__PORT`     | Port, defaults to `1883` |
-| `mqtt.username`            | `MQTT__USERNAME` | Username                 |
-| `mqtt.password`            | <nobr>`MQTT__PASSWORD`</nobr> | Password    |
-| `mqtt.subscription_topics` |                  | List of topics that dbus2mqtt will subscribe to, defaults to `["dbus2mqtt/#"]` |
-| `mqtt.tls_enabled`         |                  | Enable TLS/SSL (MQTTS), defaults to `false` |
-| `mqtt.tls_ca_certs`        |                  | Path to CA certificate file for server verification. Uses system CAs if not set. |
-| `mqtt.tls_certfile`        |                  | Path to client certificate file for mutual TLS authentication. |
-| `mqtt.tls_keyfile`         |                  | Path to client private key file for mutual TLS authentication. |
-| `mqtt.tls_insecure`        |                  | Disable server certificate hostname verification. Use only for testing with self-signed certs, defaults to `false`. |
+| YAML config key            | Env vars                           | Description                                                                                                         |
+| -------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `mqtt.host`                | `MQTT__HOST`                       | Hostname or IP                                                                                                      |
+| `mqtt.port`                | `MQTT__PORT`                       | Port, defaults to `1883`                                                                                            |
+| `mqtt.username`            | `MQTT__USERNAME`                   | Username                                                                                                            |
+| `mqtt.password`            | <nobr>`MQTT__PASSWORD`</nobr>      | Password                                                                                                            |
+| `mqtt.subscription_topics` |                                    | List of topics that dbus2mqtt will subscribe to, defaults to `["dbus2mqtt/#"]`                                      |
+| `mqtt.tls_enabled`         | <nobr>`MQTT__TLS_ENABLED`</nobr>   | Enable TLS/SSL (MQTTS), defaults to `true` if port is set to `8883`                                                 |
+| `mqtt.tls_ca_certs`        | <nobr>`MQTT__TLS_CA_CERTS`</nobr>  | Optional path to CA certificate file for server verification. Uses system CAs if not set.                           |
+| `mqtt.tls_certfile`        | <nobr>`MQTT__TLS_CERTFILE`</nobr> | Optional path to client certificate file for mutual TLS authentication.                                             |
+| `mqtt.tls_keyfile`         | <nobr>`MQTT__TLS_KEYFILE`</nobr>  | Optional path to client private key file for mutual TLS authentication.                                             |
+| `mqtt.tls_insecure`        | <nobr>`MQTT__TLS_INCSECURE`</nobr> | Disable server certificate hostname verification. Use only for testing with self-signed certs, defaults to `false`. |
 
 ### dbus2mqtt **dbus** config
 
-| YAML config key            | Description              |
-| -------------------------- | ------------------------ |
-| `dbus.bus_type`            | One of `SESSION` or `SYSTEM`, defaults to `SESSION` |
-| `dbus.subscriptions`       | See [subscriptions](subscriptions.md) |
+| YAML config key      | Description                                         |
+| -------------------- | --------------------------------------------------- |
+| `dbus.bus_type`      | One of `SESSION` or `SYSTEM`, defaults to `SESSION` |
+| `dbus.subscriptions` | See [subscriptions](subscriptions.md)               |
 
 ### dbus2mqtt **flow** config
 
 Flows allow for additional actions to be executed on pre-defined triggers. Details can be found on: [flows](flows/index.md)
 
-| YAML config key              | Description              |
-| ---------------------------- | ------------------------ |
-| `flows`                      | Global flow definitions, see [flows](flows/index.md) for details       |
-| `dbus.subscriptions[].flows` | Subscription specific flow definitions, see [flows](flows/index.md) for details       |
+| YAML config key              | Description                                                                     |
+| ---------------------------- | ------------------------------------------------------------------------------- |
+| `flows`                      | Global flow definitions, see [flows](flows/index.md) for details                |
+| `dbus.subscriptions[].flows` | Subscription specific flow definitions, see [flows](flows/index.md) for details |
