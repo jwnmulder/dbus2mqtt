@@ -22,12 +22,12 @@
 | src/dbus2mqtt/flow/flow\_trigger\_handlers.py                |       48 |        3 |       12 |        3 |     90% |41, 58, 88 |
 | src/dbus2mqtt/flow/flow\_trigger\_processor.py               |       55 |        2 |       26 |        1 |     96% |53-\>52, 79, 87 |
 | src/dbus2mqtt/main.py                                        |       78 |       31 |        4 |        2 |     60% |26-34, 45-59, 64-66, 71-81, 106, 121-122, 143-144, 149-150 |
-| src/dbus2mqtt/mqtt/mqtt\_client.py                           |      142 |       74 |       44 |        2 |     45% |74, 94-\>93, 102, 108-166, 170-180, 183-188, 193-233, 250-254 |
+| src/dbus2mqtt/mqtt/mqtt\_client.py                           |      150 |       79 |       44 |        2 |     45% |63-76, 92, 112-\>111, 120, 126-184, 188-198, 201-206, 211-251, 268-272 |
 | src/dbus2mqtt/template/\_\_init\_\_.py                       |        0 |        0 |        0 |        0 |    100% |           |
 | src/dbus2mqtt/template/dbus\_template\_functions.py          |       41 |        7 |       14 |        4 |     76% |92, 96, 100, 121, 129-131 |
 | src/dbus2mqtt/template/templating.py                         |      108 |        7 |       22 |        3 |     92% |92, 99-100, 144, 157-158, 177-\>exit, 201-\>exit, 207 |
 | src/dbus2mqtt/util/dt.py                                     |       23 |        0 |       10 |        0 |    100% |           |
-| **TOTAL**                                                    | **1715** |  **468** |  **596** |   **90** | **70%** |           |
+| **TOTAL**                                                    | **1723** |  **473** |  **596** |   **90** | **69%** |           |
 
 
 ## Setup coverage badge
