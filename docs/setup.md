@@ -83,7 +83,7 @@ MQTT connection details can be configured via a mix of environment variables and
 | `mqtt.tls_ca_certs`        | <nobr>`MQTT__TLS_CA_CERTS`</nobr>  | Optional path to CA certificate file for server verification. Uses system CAs if not set.                           |
 | `mqtt.tls_certfile`        | <nobr>`MQTT__TLS_CERTFILE`</nobr> | Optional path to client certificate file for mutual TLS authentication.                                             |
 | `mqtt.tls_keyfile`         | <nobr>`MQTT__TLS_KEYFILE`</nobr>  | Optional path to client private key file for mutual TLS authentication.                                             |
-| `mqtt.tls_insecure`        | <nobr>`MQTT__TLS_INCSECURE`</nobr> | Disable server certificate hostname verification. Use only for testing with self-signed certs, defaults to `false`. |
+| `mqtt.tls_insecure`        | <nobr>`MQTT__TLS_INSECURE`</nobr> | Disable server certificate hostname verification. Use only for testing with self-signed certs, defaults to `false`. |
 
 ### dbus2mqtt **dbus** config
 
