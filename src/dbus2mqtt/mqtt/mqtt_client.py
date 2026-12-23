@@ -50,12 +50,30 @@ class MqttClient:
             username=self.config.username, password=self.config.password.get_secret_value()
         )
 
-        if self.config.tls_enabled:
-            self.client.tls_set(
-                ca_certs=self.config.tls_ca_certs,
-                certfile=self.config.tls_certfile,
-                keyfile=self.config.tls_keyfile,
-            )
+        # Enable TLS when port 8883 is used or when explicitly enabled
+        tls_enabled = self.config.tls_enabled or False
+        tls_enabled |= self.config.tls_enabled is None and self.config.port == 8883
+        if tls_enabled:
+            try:
+                self.client.tls_set(
+                    ca_certs=self.config.tls_ca_certs,
+                    certfile=self.config.tls_certfile,
+                    keyfile=self.config.tls_keyfile,
+                )
+            except FileNotFoundError as e:
+                # FileNotFoundError may not have filename set depending on where it originates
+                files = [
+                    f
+                    for f in (
+                        self.config.tls_ca_certs,
+                        self.config.tls_certfile,
+                        self.config.tls_keyfile,
+                    )
+                    if f
+                ]
+                missing = e.filename or ", ".join(files)
+                logger.error(f"TLS file not found: {missing}")
+                raise
             if self.config.tls_insecure:
                 self.client.tls_insecure_set(True)
 

@@ -366,9 +366,9 @@ class MqttConfig:
         host: MQTT broker hostname or IP address.
         username: Username for broker authentication.
         password: Password for broker authentication.
-        port: MQTT broker TCP port.
+        port: MQTT broker TCP port. Defaults to 1883
         subscription_topics: List of MQTT topics to subscribe to. Wildcard characters '#' and '+' are supported.
-        tls_enabled: Enable TLS/SSL for the MQTT connection (MQTTS). Defaults to False.
+        tls_enabled: Enable TLS/SSL for the MQTT connection (MQTTS). Defaults to True when port is set to 8883.
         tls_ca_certs: Path to CA certificate file for server verification. Uses system CAs if not set.
         tls_certfile: Path to client certificate file for mutual TLS authentication.
         tls_keyfile: Path to client private key file for mutual TLS authentication.
@@ -380,7 +380,7 @@ class MqttConfig:
     password: SecretStr
     port: int = 1883
     subscription_topics: list[str] = field(default_factory=lambda: ["dbus2mqtt/#"])
-    tls_enabled: bool = False
+    tls_enabled: bool | None = None
     tls_ca_certs: str | None = None
     tls_certfile: str | None = None
     tls_keyfile: str | None = None
