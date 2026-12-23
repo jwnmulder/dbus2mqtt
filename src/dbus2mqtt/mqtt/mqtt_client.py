@@ -50,7 +50,7 @@ class MqttClient:
             username=self.config.username, password=self.config.password.get_secret_value()
         )
 
-        # Enable TLS when port 8883 is used, unless explicitly disabled
+        # Enable TLS when port 8883 is used or when explicitly enabled
         tls_enabled = self.config.tls_enabled or False
         tls_enabled |= self.config.tls_enabled is None and self.config.port == 8883
         if tls_enabled:
