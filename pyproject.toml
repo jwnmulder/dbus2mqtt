@@ -39,7 +39,7 @@ classifiers = [
 requires-python = ">=3.11"
 
 dependencies = [
-    "apscheduler==3.11.3",
+    "apscheduler==3.11.4",
     "dbus-fast==5.2.0",
     "jsonargparse[ruamel,signatures]==4.54.0",
     "paho-mqtt==2.2.0",
