@@ -288,7 +288,7 @@ requires-dist = [
     { name = "janus", specifier = ">=2.0.0" },
     { name = "jinja2", specifier = "==3.1.6" },
     { name = "jinja2-ansible-filters", specifier = "==1.3.2" },
-    { name = "jsonargparse", extras = ["ruamel", "signatures"], specifier = "==4.54.0" },
+    { name = "jsonargparse", extras = ["ruamel", "signatures"], specifier = "==4.55.0" },
     { name = "paho-mqtt", specifier = "==2.2.0" },
     { name = "python-dotenv", specifier = ">=1.1.0" },
     { name = "pyyaml", specifier = ">=6.0.2" },
@@ -417,14 +417,14 @@ wheels = [
 
 [[package]]
 name = "jsonargparse"
-version = "4.54.0"
+version = "4.55.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pyyaml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/05/af/ba197db22ab8960c4c2dca8c39d0d26d84a104b980c44f206a258f885292/jsonargparse-4.54.0.tar.gz", hash = "sha256:2cf1728420ae82384d6f231c086f4dc85aa3eb25e2ef03034d97cf6b5fd3f82d", size = 170822, upload-time = "2026-12-09T06:39:15.787Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/06/c4/5279e03cceb3c7320c14a620cbce49a2afa13955366523c087e489d0b5cc/jsonargparse-4.55.0.tar.gz", hash = "sha256:9c631e8ad9e3e8ae203a85a5fbb126fa1a4448097fcaaecdd06ffea9aa9ae3d1", size = 171991, upload-time = "2026-12-22T09:52:24.485Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/06/78/e8284088267552eeb958be4c4d4db19939a567d23b1a61cce0c460dd53a4/jsonargparse-4.54.0-py3-none-any.whl", hash = "sha256:5e6ea770d5fb3d3107cc21dfff7fd39a83af7b659ea683d85dd2d337f8fc5d74", size = 181106, upload-time = "2026-12-09T06:39:13.177Z" },
+    { url = "https://files.pythonhosted.org/packages/e8/74/00ee52290b5342e1724ba7d13d6bb0494fb5883857b27dda1fb38db01cbd/jsonargparse-4.55.0-py3-none-any.whl", hash = "sha256:11f6572387e1f9b43bcee65525ca9bf3647a3c9b6f3e55d92d7a12be5f2229b5", size = 182218, upload-time = "2026-12-22T09:52:21.922Z" },
 ]
 
 [package.optional-dependencies]
